@@ -9,7 +9,10 @@
       --bg: #0F1412;
       --card: #161C1A;
       --border: #1E2925;
+      --control: #26332E;
       --accent: #34D399;
+      --accent-bright: #4ADE80;
+      --accent-fill: #162E25;
       --text: #F1F5F9;
       --muted: #94A3B8;
     }
@@ -23,9 +26,37 @@
       line-height: 1.6;
     }
     .wrap { max-width: 780px; margin: 0 auto; }
-    header { margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; color: var(--text); }
-    .subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.65rem; color: var(--text); }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .lang-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .lang-btn {
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--control);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .lang-btn.active {
+      background: var(--accent-fill);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -33,114 +64,195 @@
       padding: 18px 20px;
       margin-bottom: 16px;
     }
-    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--accent); }
+    h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--accent); }
     p, li { color: var(--muted); margin: 0 0 10px; }
     ul { padding-left: 20px; margin: 0 0 10px; }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .lang-grid { display: grid; gap: 12px; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>KorbHelvet – Datenschutzerklärung</h1>
-      <p class="subtitle">Schweizer Preisvergleich • Stand: Dezember 2026</p>
+      <div>
+        <h1 id="page-title">KorbHelvet – Datenschutzerklärung</h1>
+        <p class="subtitle" id="page-subtitle">Schweizer Preisvergleich • Stand: Dezember 2026</p>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" data-lang="rm" onclick="setLang('rm')">RM</button>
+      </nav>
     </header>
 
-    <section class="card">
-      <h2>1. Verantwortlicher / Kontakt</h2>
-      <p>
-        Entwicklerkontakt für Anfragen zum Datenschutz und zur App:<br />
-        E-Mail: <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a>
-      </p>
-    </section>
+    <!-- GERMAN (DE - Default) -->
+    <main id="lang-de" class="lang-section active">
+      <section class="card">
+        <h2>1. Verantwortlicher / Kontakt</h2>
+        <p>Entwicklerkontakt für Anfragen zum Datenschutz und zur App:<br />
+          E-Mail: <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a></p>
+      </section>
+      <section class="card">
+        <h2>2. Lokale Speicherung &amp; Keine Benutzerkonten</h2>
+        <p>KorbHelvet erfordert keine Registrierung und kein Benutzerkonto. Der Entwickler erhebt oder speichert keine personenbezogenen Daten auf eigenen Servern. Dein Warenkorb sowie deine Spracheinstellung werden ausschliesslich lokal auf deinem Gerät gespeichert.</p>
+      </section>
+      <section class="card">
+        <h2>3. Produktdaten &amp; Datenquelle</h2>
+        <p>Die angezeigten Produkt- und Preisdaten werden schreibgeschützt über Google Cloud Firestore geladen. Datenquelle: <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0).</p>
+      </section>
+      <section class="card">
+        <h2>4. Dienste von Drittanbietern (SDKs)</h2>
+        <ul>
+          <li><strong>Google Firebase / Cloud Firestore:</strong> Wird verwendet, um aktuelle Preis- und Produktdaten schreibgeschützt bereitzustellen und lokal zwischenzuspeichern.</li>
+          <li><strong>Google AdMob:</strong> Sofern Werbung aktiviert ist, kann Google AdMob Werbe-IDs, Geräteinformationen und Diagnosedaten zur Auslieferung personalisierter oder nicht-personalisierter Anzeigen verarbeiten.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>5. Externe Händlerlinks &amp; Unabhängigkeit</h2>
+        <p>Beim Tippen auf «Zum Shop» öffnet sich die externe Website des jeweiligen Detailhändlers (Migros, Coop, Denner, Lidl, Aldi oder Otto's). Es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+        <p>KorbHelvet ist ein unabhängiges Preisvergleichsprojekt und steht in keiner geschäftlichen oder offiziellen Verbindung zu Migros, Coop, Denner, Lidl, Aldi oder Otto's. Alle Marken- und Produktnamen gehören ihren jeweiligen Eigentümern. Alle Preisangaben dienen ausschliesslich der unverbindlichen Information.</p>
+      </section>
+      <section class="card">
+        <h2>6. Hinweis zu alkoholischen Produkten (Jugendschutz)</h2>
+        <p>Die App zeigt zu reinen Preisvergleichszwecken auch alkoholische Produkte an. Der Verkauf von Alkohol erfolgt ausschliesslich über die jeweiligen Händler gemäss den gesetzlichen Altersbestimmungen in der Schweiz (ab 16 bzw. 18 Jahren).</p>
+      </section>
+    </main>
 
-    <section class="card">
-      <h2>2. Lokale Speicherung &amp; Keine Benutzerkonten</h2>
-      <p>
-        KorbHelvet erfordert keine Registrierung und kein Benutzerkonto. Der Entwickler erhebt oder speichert
-        keine personenbezogenen Daten auf eigenen Servern. Dein Warenkorb sowie deine Spracheinstellung werden
-        ausschliesslich lokal auf deinem Gerät gespeichert.
-      </p>
-    </section>
+    <!-- FRENCH (FR) -->
+    <main id="lang-fr" class="lang-section">
+      <section class="card">
+        <h2>1. Responsable / Contact</h2>
+        <p>Contact du développeur pour toute question relative à la confidentialité et à l'application :<br />
+          E-mail : <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a></p>
+      </section>
+      <section class="card">
+        <h2>2. Stockage local &amp; Aucun compte utilisateur</h2>
+        <p>KorbHelvet ne nécessite aucune inscription et aucun compte utilisateur. Le développeur ne collecte ni ne stocke aucune donnée personnelle sur ses propres serveurs. Votre panier ainsi que votre préférence de langue sont enregistrés exclusivement localement sur votre appareil.</p>
+      </section>
+      <section class="card">
+        <h2>3. Données produits &amp; Source des données</h2>
+        <p>Les données de produits et de prix affichées sont chargées en lecture seule via Google Cloud Firestore. Source des données : <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0).</p>
+      </section>
+      <section class="card">
+        <h2>4. Services tiers (SDK)</h2>
+        <ul>
+          <li><strong>Google Firebase / Cloud Firestore :</strong> Utilisé pour fournir les données actuelles de prix et de produits en lecture seule et les mettre en cache localement.</li>
+          <li><strong>Google AdMob :</strong> Lorsque la publicité est activée, Google AdMob peut traiter des identifiants publicitaires, des informations sur l'appareil et des données de diagnostic pour diffuser des annonces personnalisées ou non personnalisées.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>5. Liens externes &amp; Indépendance</h2>
+        <p>En appuyant sur « Ouvrir », le site externe du détaillant concerné s'ouvre (Migros, Coop, Denner, Lidl, Aldi ou Otto's). Les politiques de confidentialité du fournisseur respectif s'appliquent.</p>
+        <p>KorbHelvet est un projet indépendant de comparaison de prix et n'entretient aucun lien commercial ou officiel avec Migros, Coop, Denner, Lidl, Aldi ou Otto's. Toutes les marques appartiennent à leurs propriétaires respectifs. Les prix sont fournis à titre purement indicatif.</p>
+      </section>
+      <section class="card">
+        <h2>6. Avis sur les produits alcoolisés (Protection de la jeunesse)</h2>
+        <p>L'application affiche également des produits alcoolisés à des fins de comparaison de prix uniquement. La vente d'alcool s'effectue exclusivement auprès des commerçants conformément aux dispositions légales suisses relatives à l'âge (dès 16 ou 18 ans).</p>
+      </section>
+    </main>
 
-    <section class="card">
-      <h2>3. Produktdaten &amp; Datenquelle</h2>
-      <p>
-        Die angezeigten Produkt- und Preisdaten werden schreibgeschützt über Google Cloud Firestore geladen.
-        Datenquelle: <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0).
-      </p>
-    </section>
+    <!-- ITALIAN (IT) -->
+    <main id="lang-it" class="lang-section">
+      <section class="card">
+        <h2>1. Titolare / Contatto</h2>
+        <p>Contatto dello sviluppatore per richieste sulla privacy e sull'app:<br />
+          E-mail: <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a></p>
+      </section>
+      <section class="card">
+        <h2>2. Archiviazione locale &amp; Nessun account utente</h2>
+        <p>KorbHelvet non richiede registrazione né account utente. Lo sviluppatore non raccoglie né conserva dati personali sui propri server. Il carrello e la lingua selezionata vengono salvati esclusivamente in locale sul tuo dispositivo.</p>
+      </section>
+      <section class="card">
+        <h2>3. Dati dei prodotti &amp; Fonte dei dati</h2>
+        <p>I dati sui prodotti e sui prezzi vengono caricati in sola lettura tramite Google Cloud Firestore. Fonte dei dati: <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0).</p>
+      </section>
+      <section class="card">
+        <h2>4. Servizi di terze parti (SDK)</h2>
+        <ul>
+          <li><strong>Google Firebase / Cloud Firestore:</strong> Utilizzato per fornire i dati aggiornati di prezzi e prodotti in sola lettura e memorizzarli nella cache locale.</li>
+          <li><strong>Google AdMob:</strong> Quando gli annunci sono attivi, Google AdMob può trattare identificatori pubblicitari, informazioni sul dispositivo e dati diagnostici per mostrare annunci personalizzati o non personalizzati.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>5. Link esterni ai rivenditori &amp; Indipendenza</h2>
+        <p>Toccando « Apri negozio » si apre il sito web esterno del rispettivo rivenditore (Migros, Coop, Denner, Lidl, Aldi o Otto's). Si applicano le informative sulla privacy del rispettivo fornitore.</p>
+        <p>KorbHelvet è un progetto indipendente di confronto prezzi e non ha alcun legame commerciale o ufficiale con Migros, Coop, Denner, Lidl, Aldi o Otto's. Tutti i marchi appartengono ai rispettivi proprietari. I prezzi sono puramente indicativi.</p>
+      </section>
+      <section class="card">
+        <h2>6. Avviso sui prodotti alcolici (Tutela dei minori)</h2>
+        <p>L'app mostra anche prodotti alcolici esclusivamente per scopi di confronto prezzi. La vendita di alcolici avviene esclusivamente tramite i rispettivi rivenditori secondo le disposizioni di legge svizzere sull'età (dai 16 o 18 anni).</p>
+      </section>
+    </main>
 
-    <section class="card">
-      <h2>4. Dienste von Drittanbietern (SDKs)</h2>
-      <ul>
-        <li>
-          <strong>Google Firebase / Cloud Firestore:</strong> Wird verwendet, um aktuelle Preis- und
-          Produktdaten schreibgeschützt bereitzustellen und lokal zwischenzuspeichern.
-        </li>
-        <li>
-          <strong>Google AdMob:</strong> Sofern Werbung aktiviert ist, kann Google AdMob Werbe-IDs,
-          Geräteinformationen und Diagnosedaten zur Auslieferung personalisierter oder nicht-personalisierter
-          Anzeigen verarbeiten.
-        </li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>5. Externe Händlerlinks &amp; Unabhängigkeit</h2>
-      <p>
-        Beim Tippen auf «Zum Shop» öffnet sich die externe Website des jeweiligen Detailhändlers
-        (Migros, Coop, Denner, Lidl, Aldi oder Otto's). Es gelten die Datenschutzbestimmungen des
-        jeweiligen Anbieters.
-      </p>
-      <p>
-        KorbHelvet ist ein unabhängiges Preisvergleichsprojekt und steht in keiner geschäftlichen oder
-        offiziellen Verbindung zu Migros, Coop, Denner, Lidl, Aldi oder Otto's. Alle Marken- und
-        Produktnamen gehören ihren jeweiligen Eigentümern. Alle Preisangaben dienen ausschliesslich der
-        unverbindlichen Information.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>6. Hinweis zu alkoholischen Produkten (Jugendschutz)</h2>
-      <p>
-        Die App zeigt zu reinen Preisvergleichszwecken auch alkoholische Produkte an. Der Verkauf von
-        Alkohol erfolgt ausschliesslich über die jeweiligen Händler gemäss den gesetzlichen
-        Altersbestimmungen in der Schweiz (ab 16 bzw. 18 Jahren).
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>Kurzfassung (FR / IT / RM / EN)</h2>
-      <div class="lang-grid">
-        <p>
-          <strong>Français :</strong> KorbHelvet ne nécessite aucun compte. Votre panier est stocké localement.
-          Les prix proviennent de <a href="https://skrimpers.com">skrimpers.com</a> (CC BY 4.0) via Cloud Firestore.
-          Google AdMob peut traiter des identifiants publicitaires si les annonces sont activées. Contact :
-          <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a>.
-        </p>
-        <p>
-          <strong>Italiano :</strong> KorbHelvet non richiede alcun account. Il carrello è salvato localmente.
-          I prezzi provengono da <a href="https://skrimpers.com">skrimpers.com</a> (CC BY 4.0) tramite Cloud Firestore.
-          Google AdMob può trattare identificatori pubblicitari quando gli annunci sono attivi. Contatto:
-          <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a>.
-        </p>
-        <p>
-          <strong>Rumantsch :</strong> KorbHelvet na dovra nagin conto. Tes chigner vegn memorisà localmain.
-          Ils pretschs derivan da <a href="https://skrimpers.com">skrimpers.com</a> (CC BY 4.0) sur Cloud Firestore.
-          Contact: <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a>.
-        </p>
-        <p>
-          <strong>English :</strong> KorbHelvet requires no account and stores your basket locally on your device.
-          Read-only price data is loaded from Cloud Firestore and attributed to
-          <a href="https://skrimpers.com">skrimpers.com</a> (CC BY 4.0). Google AdMob may process device/ad
-          identifiers when ads are enabled. Contact:
-          <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a>.
-        </p>
-      </div>
-    </section>
+    <!-- ROMANSH (RM) -->
+    <main id="lang-rm" class="lang-section">
+      <section class="card">
+        <h2>1. Responsabel / Contact</h2>
+        <p>Contact dal svilupader per dumondas davart la protecziun da datas e l'app:<br />
+          E-mail: <a href="mailto:anawarmerchich1999@gmail.com">anawarmerchich1999@gmail.com</a></p>
+      </section>
+      <section class="card">
+        <h2>2. Memorisaziun locala &amp; Nagin conto d'utilisader</h2>
+        <p>KorbHelvet na dovra nagina registraziun e nagin conto d'utilisader. Il svilupader na rimna e na memorisescha naginas datas persunalas sin agens servers. Tes chigner e tia lingua vegnan memorisads exclusivamain localmain sin tes apparat.</p>
+      </section>
+      <section class="card">
+        <h2>3. Datas da products &amp; Funtauna da datas</h2>
+        <p>Las datas da products e pretschs vegnan chargiadas en moda da lectura sur Google Cloud Firestore. Funtauna da datas: <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0).</p>
+      </section>
+      <section class="card">
+        <h2>4. Servetschs da terzs (SDK)</h2>
+        <ul>
+          <li><strong>Google Firebase / Cloud Firestore:</strong> Vegn utilisà per porscher datas actualas da pretschs e products en moda da lectura e per las memorisar localmain.</li>
+          <li><strong>Google AdMob:</strong> Sche reclama è activada, po Google AdMob elavurar IDs da reclama, infurmaziuns dal apparat e datas da diagnostica per mussar annunzias persunalisadas u betg persunalisadas.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>5. Colliaziuns externas &amp; Independenza</h2>
+        <p>Cun smatgar sin « Avrir stizun » s'avra la pagina d'internet externa dal commerziant respectiv (Migros, Coop, Denner, Lidl, Aldi u Otto's). Valan las disposiziuns da protecziun da datas dal purschider respectiv.</p>
+        <p>KorbHelvet è in project independent per cumparegliar pretschs e n'ha nagina colliaziun commerciala u uffiziala cun Migros, Coop, Denner, Lidl, Aldi u Otto's. Tuttas las marcas appartegnan a lur proprietaris respectivs. Tuts ils pretschs èn mo indicativs.</p>
+      </section>
+      <section class="card">
+        <h2>6. Infurmaziun davart products alcolics (Protecziun da giuvenils)</h2>
+        <p>L'app mussa er products alcolics mo per cumparegliar pretschs. La vendita d'alcohol succeda exclusivamain tar ils commerziants tenor las prescripziuns legalas da vegliadetgna en Svizra (dapi 16 u 18 onns).</p>
+      </section>
+    </main>
   </div>
+
+  <script>
+    const META = {
+      de: { title: "KorbHelvet – Datenschutzerklärung", subtitle: "Schweizer Preisvergleich • Stand: Dezember 2026" },
+      fr: { title: "KorbHelvet – Politique de confidentialité", subtitle: "Comparateur de prix suisse • Décembre 2026" },
+      it: { title: "KorbHelvet – Informativa sulla privacy", subtitle: "Confronto prezzi svizzero • Dicembre 2026" },
+      rm: { title: "KorbHelvet – Protecziun da datas", subtitle: "Cumparegliaziun da pretschs svizra • December 2026" }
+    };
+
+    function setLang(lang) {
+      if (!META[lang]) lang = "de";
+      document.documentElement.lang = lang;
+      document.getElementById("page-title").textContent = META[lang].title;
+      document.getElementById("page-subtitle").textContent = META[lang].subtitle;
+
+      document.querySelectorAll(".lang-section").forEach(el => {
+        el.classList.toggle("active", el.id === "lang-" + lang);
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      if (window.location.hash !== "#" + lang) {
+        history.replaceState(null, "", "#" + lang);
+      }
+    }
+
+    const hashLang = window.location.hash.replace("#", "").toLowerCase();
+    setLang(META[hashLang] ? hashLang : "de");
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace("#", "").toLowerCase();
+      if (META[h]) setLang(h);
+    });
+  </script>
 </body>
 </html>
